@@ -21,4 +21,16 @@ model User {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  blogs Blog[]
+}
+
+model Blog {
+  id       Int  @id @default(autoincrement())
+  title    String
+  content  String
+  UserId   Int
+  author   User @relation(fields: [UserId], references: [id])
+  createdAt DateTime @default(now())
+  imageUrl  String?
 }
